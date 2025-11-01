@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Portofolio Digitalisasi UMKM</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@600;800&family=Nunito+Sans:wght@600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --c-bg: #000000;
+        --c-primary: #339cff;
+        --c-paper: #f5f6fa;
+      }
+      h3 {
+        color: var(--c-primary);
+      }
+      .site-root {
+        background-color: var(--c-bg);
+        color: var(--c-paper);
+        font-family: Inter, sans-serif;
+      }
+      .brand-title {
+        font-family: Montserrat, sans-serif;
+      }
+      .subtitle {
+        font-family: "Nunito Sans", sans-serif;
+      }
+
+      .nav-blur {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        background-color: rgba(0, 0, 0, 0.35);
+      }
+
+      .nav-hidden {
+        transform: translateY(-100%);
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(8px);
+        transition: all 600ms ease-out;
+      }
+      .fade-in.show {
+        opacity: 1;
+        transform: none;
+      }
+
+      .media-modal {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 60;
+      }
+      .media-modal .backdrop {
+        position: absolute;
+        inset: 0;
+        backdrop-filter: blur(6px);
+        background: rgba(0, 0, 0, 0.6);
+      }
+      .media-modal .content {
+        position: relative;
+        max-width: 1200px;
+        width: 95%;
+        max-height: 90vh;
+      }
+      .media-modal img,
+      .media-modal video {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 0;
+      }
+
+      /* Zoom controls */
+      .zoom-controls button {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 0.4rem 0.6rem;
+      }
+
+      body.modal-open {
+        overflow: hidden;
+      }
+
+      .gap-grid {
+        gap: 12px;
+      }
+
+      .square {
+        aspect-ratio: 1/1;
+        object-fit: cover;
+        width: 100%;
+      }
+
+      .ratio-16-9 {
+        aspect-ratio: 16/9;
+        object-fit: cover;
+        width: 100%;
+      }
+
+      .flat-media {
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .floating-whatsapp-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 9999;
+        background-color: #25d366;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+        transition: all 0.3s ease;
+      }
+
+      .floating-whatsapp-btn:hover {
+        background-color: #128c7e;
+        transform: scale(1.05);
+      }
+
+      @media (max-width: 768px) {
+        .floating-whatsapp-btn {
+          width: 50px;
+          height: 50px;
+          bottom: 15px;
+          right: 15px;
+        }
+        .floating-whatsapp-btn svg {
+          width: 24px;
+          height: 24px;
+        }
+      }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#339CFF",
+              bg: "#000000",
+              paper: "#F5F6FA",
+            },
+            fontFamily: {
+              mont: ["Montserrat", "sans-serif"],
+              nunito: ["Nunito Sans", "sans-serif"],
+              inter: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="site-root">
+    <header
+      id="siteHeader"
+      class="fixed top-0 left-0 right-0 z-50 transition-transform duration-300 nav-blur text-paper"
+    >
+      <nav
+        class="container mx-auto px-4 py-3 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-4">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFmoBWLhlY9thfyOYTkJMIgxW2EhIU1pwN4g&s"
+            alt="Logo"
+            class="h-9 w-auto"
+            style="object-fit: contain"
+          />
+        </div>
+        <div>
+          <a
+            href="#"
+            class="px-4 py-2 border rounded text-sm flex items-center gap-1"
+            style="border-color: white"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              class="w-5 h-5"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            Kembali
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="pt-24">
+      <section
+        id="hero"
+        class="relative min-h-[70vh] flex items-center justify-center text-center overflow-hidden"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop"
+          alt="Hero Background"
+          class="absolute inset-0 w-full h-full object-cover -z-10"
+        />
+        <div class="absolute inset-0 bg-black/45 -z-5"></div>
+
+        <div class="container mx-auto px-6 py-12">
+          <h1
+            class="brand-title text-4xl lg:text-6xl text-paper fade-in"
+            id="heroTitle"
+          >
+            Transformasi Digital untuk UMKM
+          </h1>
+          <p
+            class="subtitle mt-4 text-paper/80 text-lg max-w-2xl mx-auto fade-in"
+            style="transition-delay: 0.15s"
+          >
+            Lebih Cepat, Aman, dan Melebar Pasar
+          </p>
+        </div>
+      </section>
+
+      <section id="portfolio" class="container mx-auto px-6 py-12">
+        <h2 class="brand-title text-3xl text-center mb-10">Portofolio Kami</h2>
+
+        <div
+          class="hidden lg:grid grid-cols-2 grid-rows-2 gap-grid max-w-5xl mx-auto"
+          id="gallery"
+        >
+          <div class="flex flex-col items-center bg-black/60 p-4">
+            <h3 class="subtitle mb-3 text-center">
+              Aplikasi Pembelajaran Interaktif
+            </h3>
+            <div class="w-full">
+              <img
+                data-src="https://nusagroupfurniture.com/wp-content/uploads/2024/05/tvm-kemang-2.jpg"
+                alt="Aplikasi Pembelajaran"
+                class="square clickable flat-media"
+                loading="lazy"
+              />
+              <div class="text-center mt-2 text-sm">(klik untuk zoom)</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center bg-black/60 p-4">
+            <h3 class="subtitle mb-3 text-center">Backend Database (Contoh)</h3>
+            <div class="w-full">
+              <img
+                data-src="https://nusagroupfurniture.com/wp-content/uploads/2024/05/tvm-kemang-2.jpg"
+                alt="Contoh Backend Database"
+                class="square clickable flat-media"
+                loading="lazy"
+              />
+              <div class="text-center mt-2 text-sm">(klik untuk zoom)</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center bg-black/60 p-4">
+            <h3 class="subtitle mb-3 text-center">Sistem Monitoring Kios</h3>
+            <div class="w-full">
+              <img
+                data-src="https://nusagroupfurniture.com/wp-content/uploads/2024/05/tvm-kemang-2.jpg"
+                alt="Sistem Monitoring Kios"
+                class="square clickable flat-media"
+                loading="lazy"
+              />
+              <div class="text-center mt-2 text-sm">(klik untuk zoom)</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center bg-black/60 p-4">
+            <h3 class="subtitle mb-3 text-center">Demo Fitur Baru (Video)</h3>
+            <div class="w-full">
+              <video class="square flat-media clickable" controls>
+                <source
+                  src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                  type="video/mp4"
+                />
+                Your browser does not support the video tag.
+              </video>
+              <div class="text-center mt-2 text-sm">(klik untuk zoom)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:hidden flex flex-col gap-6 px-4">
+          <div class="flex flex-col items-start gap-3 bg-black/60 p-3">
+            <div class="flex justify-between w-full items-center">
+              <h3 class="subtitle text-lg">Aplikasi Pembelajaran Interaktif</h3>
+              <div class="text-sm">(klik untuk zoom)</div>
+            </div>
+            <div class="w-full">
+              <img
+                data-src="image_c669f4.jpg"
+                alt="Aplikasi Pembelajaran"
+                class="ratio-16-9 clickable flat-media"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col items-start gap-3 bg-black/60 p-3">
+            <div class="flex justify-between w-full items-center">
+              <h3 class="subtitle text-lg">Backend Database (Contoh)</h3>
+              <div class="text-sm">(klik untuk zoom)</div>
+            </div>
+            <div class="w-full">
+              <img
+                data-src="https://nusagroupfurniture.com/wp-content/uploads/2024/05/tvm-kemang-2.jpg"
+                alt="Contoh Backend Database"
+                class="ratio-16-9 clickable flat-media"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col items-start gap-3 bg-black/60 p-3">
+            <div class="flex justify-between w-full items-center">
+              <h3 class="subtitle text-lg">Sistem Monitoring Kios</h3>
+              <div class="text-sm">(klik untuk zoom)</div>
+            </div>
+            <div class="w-full">
+              <img
+                data-src="image_99e0f9.png"
+                alt="Sistem Monitoring Kios"
+                class="ratio-16-9 clickable flat-media"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col items-start gap-3 bg-black/60 p-3">
+            <div class="flex justify-between w-full items-center">
+              <h3 class="subtitle text-lg">Demo Fitur Baru (Video)</h3>
+              <div class="text-sm">(klik untuk zoom)</div>
+            </div>
+            <div class="w-full">
+              <video class="ratio-16-9 flat-media clickable" controls>
+                <source
+                  src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                  type="video/mp4"
+                />
+              </video>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="benefit" class="container mx-auto px-6 py-12 text-paper">
+        <h2 class="brand-title text-3xl text-center mb-8">
+          Manfaat Utama Transformasi Digital untuk UMKM
+        </h2>
+        <div class="grid lg:grid-cols-2 grid-cols-1 gap-8 max-w-6xl mx-auto">
+          <article
+            class="bg-black/60 p-4 flex flex-col lg:flex-row gap-4 benefit-card"
+          >
+            <div class="order-2 lg:order-1 lg:w-2/5">
+              <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop"
+                alt="Perluasan Pasar"
+                class="ratio-16-9 flat-media w-full"
+              />
+            </div>
+
+            <div class="order-1 lg:order-2 flex flex-col lg:w-3/5">
+              <h3 class="subtitle text-xl mb-2 font-bold">
+                1. Perluasan Pasar Global
+              </h3>
+              <p class="mt-1 text-sm flex-grow">
+                UMKM dapat menjangkau pelanggan di luar kota, luar pulau, bahkan
+                bekerja 24/7 melalui platform digital, menembus batas geografis
+                dan waktu operasional.
+              </p>
+              <ul class="mt-3 list-disc ml-5 text-sm space-y-1">
+                <li>Akses marketplace & e-commerce tanpa batas</li>
+                <li>Pemasaran via media sosial yang tertarget</li>
+              </ul>
+            </div>
+          </article>
+
+          <article
+            class="bg-black/60 p-4 flex flex-col lg:flex-row gap-4 benefit-card"
+          >
+            <div class="order-2 lg:order-1 lg:w-2/5">
+              <img
+                src="https://images.unsplash.com/photo-1556761175-129418cb2dfe?q=80&w=1200&auto=format&fit=crop"
+                alt="Efisiensi Operasi"
+                class="ratio-16-9 flat-media w-full"
+              />
+            </div>
+
+            <div class="order-1 lg:order-2 flex flex-col lg:w-3/5">
+              <h3 class="subtitle text-xl mb-2 font-bold">
+                2. Efisiensi Biaya Operasi
+              </h3>
+              <p class="mt-1 text-sm flex-grow">
+                Otomatisasi stok, penggajian, dan pembayaran (melalui POS)
+                mengurangi kesalahan manual, menghemat biaya SDM, dan
+                mempercepat pelayanan kepada konsumen secara signifikan.
+              </p>
+              <ul class="mt-3 list-disc ml-5 text-sm space-y-1">
+                <li>Manajemen stok real-time yang akurat</li>
+                <li>Pembukuan otomatis yang menghemat waktu</li>
+              </ul>
+            </div>
+          </article>
+
+          <article
+            class="bg-black/60 p-4 flex flex-col lg:flex-row gap-4 benefit-card"
+          >
+            <div class="order-2 lg:order-1 lg:w-2/5">
+              <img
+                src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1200&auto=format&fit=crop"
+                alt="Keputusan Berdasar Data"
+                class="ratio-16-9 flat-media w-full"
+              />
+            </div>
+
+            <div class="order-1 lg:order-2 flex flex-col lg:w-3/5">
+              <h3 class="subtitle text-xl mb-2 font-bold">
+                3. Keputusan Berbasis Data
+              </h3>
+              <p class="mt-1 text-sm flex-grow">
+                Data penjualan, tren produk terlaris, dan perilaku pelanggan
+                yang tercatat digital membantu pemilik usaha membuat keputusan
+                dan strategi bisnis yang lebih akurat, bukan sekadar perkiraan.
+              </p>
+              <ul class="mt-3 list-disc ml-5 text-sm space-y-1">
+                <li>Analitik sederhana, mudah dipahami</li>
+                <li>Pelaporan periodik otomatis & real-time</li>
+              </ul>
+            </div>
+          </article>
+
+          <article
+            class="bg-black/60 p-4 flex flex-col lg:flex-row gap-4 benefit-card"
+          >
+            <div class="order-2 lg:order-1 lg:w-2/5">
+              <img
+                src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?q=80&w=1200&auto=format&fit=crop"
+                alt="Keamanan Transaksi"
+                class="ratio-16-9 flat-media w-full"
+              />
+            </div>
+
+            <div class="order-1 lg:order-2 flex flex-col lg:w-3/5">
+              <h3 class="subtitle text-xl mb-2 font-bold">
+                4. Keamanan & Transparansi
+              </h3>
+              <p class="mt-1 text-sm flex-grow">
+                Sistem pembayaran digital dan pencatatan riwayat yang
+                terintegrasi membuat transaksi menjadi lebih transparan,
+                mengurangi risiko kesalahan manusia, dan mempermudah audit
+                keuangan.
+              </p>
+              <ul class="mt-3 list-disc ml-5 text-sm space-y-1">
+                <li>Riwayat transaksi digital yang terukur</li>
+                <li>Integrasi pembayaran non-tunai yang terjamin</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="cta" class="relative">
+        <img
+          src="https://images.unsplash.com/photo-1542744173-05336fcc7ad4?q=80&w=1600&auto=format&fit=crop"
+          alt="cta-bg"
+          class="w-full h-64 object-cover"
+        />
+        <div
+          class="absolute inset-0 bg-black/50 flex items-center justify-center"
+        >
+          <div class="text-center">
+            <h3 class="brand-title text-3xl mb-4 text-paper">
+              Siap Digitalisasi Usahamu?
+            </h3>
+            <a
+              href="https://wa.me/6287774664442"
+              class="inline-flex items-center gap-3 px-6 py-3 rounded-lg text-black bg-primary font-semibold"
+              >Hubungi Kami via WhatsApp</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <footer class="py-8 text-center text-sm text-paper/70">
+        © 2025 Hasin — Semua hak dilindungi
+      </footer>
+    </main>
+
+    <div id="mediaModal" class="hidden media-modal" aria-hidden="true">
+      <div class="backdrop" id="modalBackdrop"></div>
+      <div class="content bg-black/80 p-4">
+        <div class="flex justify-between items-start mb-2">
+          <div class="zoom-controls flex gap-2">
+            <button id="zoomOut" class="px-2 rounded text-paper font-bold">
+              -
+            </button>
+            <button id="zoomIn" class="px-2 rounded text-paper font-bold">
+              +
+            </button>
+          </div>
+          <button id="closeModal" class="px-3 py-1 border rounded text-paper">
+            X
+          </button>
+        </div>
+        <div
+          id="modalInner"
+          style="transform: scale(1); transition: transform 200ms ease"
+        ></div>
+      </div>
+    </div>
+
+    <a
+      href="https://wa.me/6287774664442?text=Halo%2C%20saya%20tertarik%20dengan%20solusi%20digitalisasi%20UMKM%20Anda."
+      class="floating-whatsapp-btn"
+      target="_blank"
+      title="Hubungi kami via WhatsApp"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 448 512"
+        fill="white"
+        width="30"
+        height="30"
+      >
+        <path
+          d="M380.9 97.1C339.2 55.4 283.4 32 225.8 32c-122.9 0-222.8 99.9-222.8 222.8 0 39.5 10.1 78.4 29.3 112.5L16 480l116.6-32.4c32 17.6 68.3 27.2 105.8 27.2C328.7 474.8 428.6 374.9 428.6 252.1c0-57.6-23.4-113.4-65.1-155zM225.8 436.7c-30.8 0-61.7-8.8-88.7-25.2l-6.4-3.7-68.9 19.1 19.5-67.4-4-6.8c-18.7-31.9-28.6-67.7-28.6-104.5 0-99.3 80.8-180.1 180.1-180.1s180.1 80.8 180.1 180.1c0 99.3-80.8 180.1-180.1 180.1zM342.9 297.4c-2.3-1.1-13.7-6.8-15.8-7.6-2.1-1.1-3.6-1.5-5.1 1.5-1.5 3.3-5.9 7.6-7.2 9.1-1.5 1.5-3 1.7-5.5.6-2.4-1.1-10.2-3.8-19.4-12-7.2-6.8-12-14.7-13.4-17.1-1.4-2.4-1.5-2.1-4.2-3.8-2.6-1.7-6.2-4.3-9.5-6.4-3.3-2.3-6.4-1.5-9.1 0-2.6 1.7-10.1 12-12.8 15.1-2.7 3.3-5.5 3.6-10.1 1.1-4.6-2.5-19.4-7.2-36.9-22.7-13.6-12.7-22.7-28.6-25.4-33.1-2.7-4.5-3-3.8-5.5-5.3-2.4-1.4-5.2-3.3-7.9-3.3-2.6 0-5.5.4-8.1 0-2.6-.6-6.8-3.3-9.3-6.4-2.4-3.3-9.9-10.1-9.9-18.1 0-8 5.7-9.5 7.6-10.7 1.9-1.2 4.1-3 6.1-3.3 1.9-.4 4.1-.4 5.9.1 1.9.6 3 1.1 4.6 2.8 1.5 1.7 4.9 4.3 6.7 6.4 1.7 1.9 2.8 3 4.8 3.3 1.9.4 11.2 0 21.6-10.1 9.9-9.6 23.3-24.5 25.9-29.4 2.6-4.9 2.6-3.8 4.2-5.3 1.7-1.4 3.6-3.3 5.5-4.5 1.9-1.2 3.8-2.3 5.9-2.3 2.1 0 4.2.4 6.2 3 2.1 2.8 8 11.7 9.1 13.5 1.1 1.7 2.1 3.6 2.1 5.6 0 2-.7 4.2-1.9 6.2-1.1 1.9-3.2 4.1-7.7 8.5z"
+        />
+      </svg>
+    </a>
+
+    <script>
+      (function () {
+        const header = document.getElementById("siteHeader");
+        let lastScrollY = window.scrollY;
+
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > header.offsetHeight) {
+            if (window.scrollY > lastScrollY) {
+              header.classList.add("nav-hidden");
+            } else {
+              header.classList.remove("nav-hidden");
+            }
+          } else {
+            header.classList.remove("nav-hidden");
+          }
+
+          lastScrollY = window.scrollY;
+        });
+      })();
+
+      (function () {
+        const heroTitle = document.getElementById("heroTitle");
+        const heroP = heroTitle.nextElementSibling;
+
+        if (heroTitle && heroP) {
+          setTimeout(() => {
+            heroTitle.classList.add("show");
+            heroP.classList.add("show");
+          }, 100);
+        }
+      })();
+
+      (function () {
+        const modal = document.getElementById("mediaModal");
+        const modalInner = document.getElementById("modalInner");
+        const closeBtn = document.getElementById("closeModal");
+        const zoomIn = document.getElementById("zoomIn");
+        const zoomOut = document.getElementById("zoomOut");
+        let scale = 1;
+
+        function openWith(node) {
+          modalInner.innerHTML = "";
+          let clone;
+          if (node.tagName === "IMG") {
+            clone = document.createElement("img");
+            clone.src = node.dataset.src || node.src;
+            clone.alt = node.alt;
+          } else {
+            clone = node.cloneNode(true);
+          }
+
+          clone.removeAttribute("loading");
+          clone.style.maxHeight = "80vh";
+          clone.style.width = "100%";
+          clone.classList.remove("clickable", "square", "ratio-16-9");
+
+          modalInner.appendChild(clone);
+          scale = 1;
+          modalInner.style.transform = "scale(1)";
+          modal.classList.remove("hidden");
+          document.body.classList.add("modal-open");
+        }
+
+        document.querySelectorAll(".clickable").forEach((media) => {
+          media.addEventListener("click", () => openWith(media));
+        });
+
+        closeBtn.addEventListener("click", () => {
+          modal.classList.add("hidden");
+          document.body.classList.remove("modal-open");
+          modalInner.innerHTML = "";
+        });
+        document
+          .getElementById("modalBackdrop")
+          .addEventListener("click", () => {
+            closeBtn.click();
+          });
+
+        zoomIn.addEventListener("click", () => {
+          scale = Math.min(3, scale + 0.25);
+          modalInner.style.transform = "scale(" + scale + ")";
+        });
+        zoomOut.addEventListener("click", () => {
+          scale = Math.max(0.5, scale - 0.25);
+          modalInner.style.transform = "scale(" + scale + ")";
+        });
+      })();
+
+      (function () {
+        document.querySelectorAll("img[data-src]").forEach((img) => {
+          img.src = img.dataset.src;
+          img.removeAttribute("data-src");
+        });
+      })();
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const modal = document.getElementById("mediaModal");
+          if (!modal.classList.contains("hidden")) {
+            document.getElementById("closeModal").click();
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
